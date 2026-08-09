@@ -16,7 +16,7 @@ while True:
         for num in numbers:
             if num < min_num:
                 min_num = num
-        print(f"Minimum Value: {min_num}")
+        print(f"Smallest Value: {min_num}")
 
     elif user_option == "2":
         
@@ -24,7 +24,7 @@ while True:
         for num in numbers:
             if num > max_num:
                 max_num = num
-        print(f"Maximum Value: {max_num}")
+        print(f" Largest Value: {max_num}")
 
     elif user_option == "3":
        
@@ -35,7 +35,7 @@ while True:
             for i in range(len(numbers)):
                 if numbers[i] == search_num:
                     found_index = i
-                    break  # Stop searching once found
+                    break
             
             if found_index != -1:
                 print(f"Found {search_num} at index {found_index}")
@@ -45,13 +45,13 @@ while True:
             print("Please enter a valid integer.")
 
     elif user_option == "4":
-        # In-place Bubble Sort
+        
         swapped = True
         while swapped:
             swapped = False
             for i in range(len(numbers) - 1):
                 if numbers[i] > numbers[i + 1]:
-                    # Swap adjacent elements
+                    
                     numbers[i], numbers[i + 1] = numbers[i + 1], numbers[i]
                     swapped = True
 
