@@ -10,6 +10,8 @@ for i in range(len(name)):
         break
 
 if not finder:
-    print(f'"{name_search}"" not found in the list."')
+    print(f'"{name_search}" not found in the list.')
+
+
     
 
