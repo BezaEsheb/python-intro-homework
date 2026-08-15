@@ -1,5 +1,8 @@
 # mini_project.py
 # Primary data collection for processing
+from random import choice
+
+
 numbers = [42, 17, 83, 5, 61, 29, 74, 8, 55, 93, 31, 66, 14, 47, 78, 3, 59, 22, 86, 40]
 #find_min(numbers) — returns the minimum value (your loop-based implementation, no min())
 def find_min(numbers):
@@ -46,35 +49,50 @@ def show_menu():
     print("4. Sort Numbers(Bubble Sort)")
     print("5. Exit")
     print("=" * 30)
-
+    return input("Enter your choice (1-5): ")
 
 #main() — the while loop that calls show_menu() and dispatches to the right function
 def main():
+    
     while True:
-        show_menu()
-        choice = input("Enter your choice (1-5): ")
+        choice = show_menu()
 
         if choice == "1":
             print(f"Minimum value: {find_min(numbers)}")
+
         elif choice == "2":
             print(f"Maximum value: {find_max(numbers)}")
+
         elif choice == "3":
-            target = int(input("Enter the value to search for: "))
-            index = search(numbers, target)
-            if index != -1:
-                print(f"Value found at index: {index}")
-            else:
-                print("Value not found.")
+            try:
+                target = int(input("Enter the value to search for: "))
+                index = search(numbers, target)
+
+                # Airhub Fix: Exact output wording
+                if index != -1:
+                    print(f"Found at index {index}")
+                else:
+                    print("Not found")
+            except ValueError:
+                print("Please enter a valid integer.")
+
         elif choice == "4":
             sorted_numbers = bubble_sort(numbers)
             print(f"Sorted numbers: {sorted_numbers}")
+
         elif choice == "5":
             print("Exiting...")
-            break
+            break  # Correctly inside the while loop now!
+
         else:
             print("Invalid choice. Please try again.")
-#Call main() at the bottom of the file.
-main()
+
+
+if __name__ == "__main__":
+    main()
+
+
+
 
 
 
