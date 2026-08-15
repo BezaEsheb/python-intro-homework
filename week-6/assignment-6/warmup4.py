@@ -1,13 +1,16 @@
 def is_valid_score(score):
+    if score.isdigit():
+        num = int(score)
+        return num >= 0 and num <= 100
+    return False
 
-    return score >= 0 and score <= 100
-
-score = int(input("Enter a score: "))
+score = input("Enter a score: ")
 
 if is_valid_score(score):
-        print("valid score") 
+    print("Valid score.") 
 else:
-        print("Invalid score — must be between 0 and 100.")
+    print("Invalid score — must be an integer between 0 and 100.")
+    
 
     
 
