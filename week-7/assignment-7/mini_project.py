@@ -10,8 +10,7 @@ food_expenses = []
 total_food = 0.0
 
 with open(file_path, "r") as file:
-    reader = csv.reader(file)
-    next(reader)  # Skip the header row
+    reader = csv.DictReader(file)
     for row in reader:
         if row["category"] == "Food":
             amount = float(row["amount"])
@@ -27,4 +26,4 @@ with open("food_report.txt", "w") as report_file:
     for date, amount in food_expenses:
         report_file.write(f"{date}: ${amount:.2f}\n")
 
-    report_file.write(f"\nTotal: ${total_food:.2f}\n")    
+    report_file.write(f"Total: ${total_food:.2f}\n")    
